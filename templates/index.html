@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistema de Tratamento</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background: #f4f4f4;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        .resultado {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Sistema de Tratamento Industrial</h2>
+
+<form method="POST">
+
+    <label>Tratamento:</label>
+    <select name="tratamento" id="tratamento" onchange="mostrarCampos()">
+        <option value="vip">Fortenza VIP</option>
+        <option value="turbo">Fortenza VIP Turbo</option>
+    </select>
+
+    <label>Quantidade (kg):</label>
+    <input type="text" name="quantidade" required>
+
+    <div id="vip">
+        <label>Vazão Fortenza:</label>
+        <input type="text" name="vazao">
+    </div>
+
+    <div id="turbo" style="display:none;">
+        <label>Calda Adicional:</label>
+        <input type="text" name="calda">
+        <label>Fortenza:</label>
+        <input type="text" name="fortenza">
+        <label>Cruiser:</label>
+        <input type="text" name="cruiser">
+        <label>Epivio:</label>
+        <input type="text" name="epivio">
+    </div>
+
+    <button type="submit">CALCULAR</button>
+
+</form>
+
+{% if resultado %}
+<div class="resultado">
+    <h3>Resultado:</h3>
+    {% for chave, valor in resultado.items() %}
+        <p><strong>{{ chave }}:</strong> {{ valor }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+<script>
+function mostrarCampos() {
+    var tipo = document.getElementById("tratamento").value;
+    document.getElementById("vip").style.display = tipo === "vip" ? "block" : "none";
+    document.getElementById("turbo").style.display = tipo === "turbo" ? "block" : "none";
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meu App Flask</title>
+</head>
+<body>
+    <h1>Meu App Flask Online</h1>
+    <p>URL pública: <a href="{{ public_url }}" target="_blank">{{ public_url }}</a></p>
+
+    <!-- Aqui vai seu formulário e resultados -->
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meu App Flask</title>
+</head>
+<body>
+    <h1>Meu App Flask Online</h1>
+    <p>URL pública: <a href="{{ public_url }}" target="_blank">{{ public_url }}</a></p>
+
+    <!-- Seu formulário aqui -->
+    {% if resultado %}
+        <h2>Resultado:</h2>
+        <ul>
+        {% for k, v in resultado.items() %}
+            <li>{{ k }}: {{ v }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meu App Flask</title>
+</head>
+<body>
+    <h1>Meu App Flask Online</h1>
+    <p>URL pública: <a href="{{ public_url }}" target="_blank">{{ public_url }}</a></p>
+
+    {% if resultado %}
+        <h2>Resultado:</h2>
+        <ul>
+        {% for k, v in resultado.items() %}
+            <li>{{ k }}: {{ v }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
